@@ -2,7 +2,7 @@
 
 ## Preparar o ambiente
 
-Use Node.js 22.12+ e npm. Na raiz do repositório:
+Use Node.js 22 (a partir de 22.22.3), 24 (a partir de 24.15.0) ou 26 e superiores, com npm. Na raiz do repositório:
 
 ```sh
 npm ci
@@ -51,7 +51,7 @@ npm run build
 npm run test:e2e
 ```
 
-A suíte abre uma janela Chromium com um perfil temporário e carrega a extensão de `dist/`. Usa a porta local `9333`, que deve estar livre, e encerra o navegador ao terminar. É necessário um ambiente com interface gráfica.
+A suíte abre uma janela Chromium com um perfil temporário e carrega a extensão de `dist/`. O Chromium escolhe uma porta local livre e informa o endereço de depuração pelo arquivo `DevToolsActivePort` desse perfil. A suíte encerra o navegador ao terminar. É necessário um ambiente com interface gráfica.
 
 Os testes unitários verificam os documentos com validadores independentes e cobrem detecção de campos, escopos, preservação, regras, restrições HTML, eventos, geração do menu, roteamento por frame e falhas de comunicação com o runtime.
 

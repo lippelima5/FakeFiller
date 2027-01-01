@@ -16,7 +16,7 @@ Os valores existentes são preservados por padrão. A extensão não envia formu
 
 ### A partir do código-fonte
 
-Requisitos: **Node.js 22.12 ou superior**, npm e **Chrome 120 ou superior**.
+Requisitos: **Node.js 22 (a partir de 22.22.3), 24 (a partir de 24.15.0) ou 26 e superiores**, npm e **Chrome 120 ou superior**.
 
 1. Baixe ou clone este repositório e abra um terminal na pasta do projeto.
 2. Instale as dependências e gere a extensão:

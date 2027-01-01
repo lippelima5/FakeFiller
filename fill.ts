@@ -283,7 +283,7 @@ export function runFill(
       value: string | undefined;
     if (request.settings.mode === 'custom' && request.action !== 'generate')
       for (const rule of request.settings.rules) {
-        let matched = false;
+        let matched: boolean;
         try {
           matched = rule.selector ? el.matches(rule.selector) : rule.kind === kind;
         } catch {
