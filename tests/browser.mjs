@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import puppeteer from 'puppeteer-core';
 import { fixtureServer } from './server.mjs';
 import { resolve } from 'node:path';
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 const extension = resolve('dist');
 const { server, url } = await fixtureServer();
 await mkdir('.test-runtime', { recursive: true });
@@ -14,7 +14,7 @@ const context = await chromium.launchPersistentContext(profileDirectory, {
   args: [
     `--disable-extensions-except=${extension}`,
     `--load-extension=${extension}`,
-    '--remote-debugging-port=9333',
+    '--remote-debugging-port=0',
     '--enable-unsafe-extension-debugging',
   ],
 });
@@ -26,7 +26,9 @@ try {
   const errors = [];
   context.on('weberror', (e) => errors.push(String(e.error())));
   const popupUrl = `chrome-extension://${id}/popup.html`;
-  const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9333' });
+  const endpoint = await readFile(resolve(profileDirectory, 'DevToolsActivePort'), 'utf8');
+  const [port, path] = endpoint.trim().split(/\r?\n/);
+  const browser = await puppeteer.connect({ browserWSEndpoint: `ws://127.0.0.1:${port}${path}` });
   const browserSession = await browser.target().createCDPSession();
   async function fill(action = 'fill', scope = 'all', settings = {}) {
     return worker.evaluate(
